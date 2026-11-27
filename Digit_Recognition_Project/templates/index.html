@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Handwritten Digit Recognition</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<div class="main-container">
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="logo-section">
+            <h1>Handwritten Digit Recognition</h1>
+            <p>MNIST Dataset + CNN Model</p>
+        </div>
+
+        <div class="status-card">
+            <span class="dot"></span>
+            CNN MODEL ONLINE
+        </div>
+
+    </header>
+
+    <!-- MAIN GRID -->
+
+    <div class="dashboard-grid">
+
+        <!-- LEFT PANEL -->
+
+        <div class="left-panel">
+
+            <!-- Upload Card -->
+
+            <div class="card">
+
+                <h2>Upload Digit Image</h2>
+
+                <form action="/predict"
+                      method="POST"
+                      enctype="multipart/form-data">
+
+                    <input type="file"
+                           name="file"
+                           required>
+
+                    <button type="submit">
+                        Predict Digit
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- Draw Digit -->
+
+            <div class="card">
+
+                <h2>Draw a Digit</h2>
+
+                <canvas id="digitCanvas"
+                        width="280"
+                        height="280"
+                        style="border:2px solid #cbd5e1;
+                               background:white;
+                               border-radius:10px;">
+                </canvas>
+
+                <br><br>
+
+                <div class="canvas-controls">
+
+                    <button onclick="predictCanvas()"
+                            class="predict-btn"
+                            type="button">
+                        Predict Drawing
+                    </button>
+
+                    <button onclick="clearCanvas()"
+                            class="clear-btn"
+                            type="button">
+                        Clear Canvas
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Canvas Prediction -->
+
+            <div id="canvas-result"
+                 class="card prediction-card"
+                 style="display:none;">
+
+                <h2>Canvas Prediction</h2>
+
+                <div id="canvas-digit"
+                     class="prediction-number">
+                    -
+                </div>
+
+                <div id="canvas-confidence"
+                     class="confidence">
+                    Confidence : 0%
+                </div>
+
+            </div>
+
+            <!-- Uploaded Image -->
+
+            {% if image_file %}
+
+            <div class="card">
+
+                <h2>Uploaded Image</h2>
+
+                <img class="uploaded-image"
+                     src="{{ url_for('uploaded_file', filename=image_file) }}">
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        <!-- RIGHT PANEL -->
+
+        <div class="right-panel">
+
+            <!-- Prediction -->
+
+            <div class="card prediction-card">
+
+                <h2>Prediction Result</h2>
+
+                {% if prediction is not none %}
+
+                <div class="prediction-number">
+                    {{ prediction }}
+                </div>
+
+                <div class="confidence">
+                    Confidence : {{ confidence }} %
+                </div>
+
+                {% else %}
+
+                <div class="waiting">
+                    Upload an image and click Predict
+                </div>
+
+                {% endif %}
+
+            </div>
+
+            <!-- Probability Bars -->
+
+            {% if probabilities %}
+
+            <div class="card">
+
+                <h2>Digit Probabilities</h2>
+
+                {% for i in range(10) %}
+
+                <div class="probability-row">
+
+                    <span>{{ i }}</span>
+
+                    <div class="bar-container">
+
+                        <div class="bar"
+                             style="width: {{ probabilities[i] }}%;">
+                        </div>
+
+                    </div>
+
+                    <span>
+                        {{ probabilities[i] }}%
+                    </span>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            {% endif %}
+
+            <!-- Accuracy Graph -->
+
+            <div class="card">
+
+                <h2>Training Accuracy Graph</h2>
+
+                <img class="graph-image"
+                     src="{{ url_for('static', filename='accuracy_graph.png') }}">
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- CNN ARCHITECTURE -->
+
+    <div class="card">
+
+        <h2>CNN Architecture</h2>
+
+        <div class="architecture-container">
+
+            <div class="layer-card">
+                Input<br>
+                28×28×1
+            </div>
+
+            <div class="arrow">→</div>
+
+            <div class="layer-card">
+                Conv2D<br>
+                32 Filters
+            </div>
+
+            <div class="arrow">→</div>
+
+            <div class="layer-card">
+                MaxPool<br>
+                2×2
+            </div>
+
+            <div class="arrow">→</div>
+
+            <div class="layer-card">
+                Conv2D<br>
+                64 Filters
+            </div>
+
+            <div class="arrow">→</div>
+
+            <div class="layer-card">
+                MaxPool<br>
+                2×2
+            </div>
+
+            <div class="arrow">→</div>
+
+            <div class="layer-card">
+                Flatten
+            </div>
+
+            <div class="arrow">→</div>
+
+            <div class="layer-card">
+                Dense<br>
+                128
+            </div>
+
+            <div class="arrow">→</div>
+
+            <div class="layer-card">
+                Output<br>
+                10 Digits
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- IMAGE PROCESSING PIPELINE -->
+
+    {% if prediction is not none %}
+
+    <div class="card">
+
+        <h2>Image Processing Pipeline</h2>
+
+        <div class="pipeline">
+
+            <div class="step">
+                <h3>Original</h3>
+
+                <img src="{{ url_for('static', filename='original.png') }}">
+            </div>
+
+            <div class="step">
+                <h3>Gray</h3>
+
+                <img src="{{ url_for('static', filename='gray.png') }}">
+            </div>
+
+            <div class="step">
+                <h3>Inverted</h3>
+
+                <img src="{{ url_for('static', filename='inverted.png') }}">
+            </div>
+
+            <div class="step">
+                <h3>28×28</h3>
+
+                <img src="{{ url_for('static', filename='resized.png') }}">
+            </div>
+
+            <div class="step">
+                <h3>Prediction</h3>
+
+                <div class="prediction-box">
+                    {{ prediction }}
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,327 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f4f7fc;
+    padding:20px;
+    color:#1e293b;
+}
+
+.main-container{
+    max-width:1400px;
+    margin:auto;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.logo-section h1{
+    font-size:32px;
+    font-weight:700;
+    color:#1e3a8a;
+}
+
+.logo-section p{
+    color:#64748b;
+    margin-top:5px;
+}
+
+.status-card{
+    background:white;
+    padding:12px 20px;
+    border-radius:12px;
+    box-shadow:0 4px 15px rgba(0,0,0,.08);
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.dot{
+    width:12px;
+    height:12px;
+    background:#22c55e;
+    border-radius:50%;
+}
+
+/* =========================
+   GRID
+========================= */
+
+.dashboard-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+.left-panel,
+.right-panel{
+    display:flex;
+    flex-direction:column;
+    gap:25px;
+}
+
+/* =========================
+   CARD
+========================= */
+
+.card{
+    background:white;
+    border-radius:18px;
+    padding:25px;
+    box-shadow:0 6px 20px rgba(0,0,0,.08);
+}
+
+.card h2{
+    margin-bottom:15px;
+    color:#1e293b;
+}
+
+/* =========================
+   FORM
+========================= */
+
+input[type=file]{
+    width:100%;
+    padding:10px;
+    border:1px solid #cbd5e1;
+    border-radius:10px;
+    margin-bottom:15px;
+}
+
+button{
+    border:none;
+    background:#2563eb;
+    color:white;
+    padding:12px 20px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+    transition:.3s;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+/* =========================
+   UPLOADED IMAGE
+========================= */
+
+.uploaded-image{
+    width:100%;
+    max-width:300px;
+    display:block;
+    margin:auto;
+    border-radius:12px;
+    border:2px solid #e2e8f0;
+}
+
+/* =========================
+   PREDICTION
+========================= */
+
+.prediction-card{
+    text-align:center;
+}
+
+.prediction-number{
+    font-size:90px;
+    font-weight:700;
+    color:#2563eb;
+}
+
+.confidence{
+    font-size:20px;
+    margin-top:10px;
+    font-weight:600;
+}
+
+.waiting{
+    color:#64748b;
+    font-size:18px;
+}
+
+/* =========================
+   PROBABILITY BARS
+========================= */
+
+.probability-row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:10px 0;
+}
+
+.bar-container{
+    flex:1;
+    height:20px;
+    background:#e2e8f0;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.bar{
+    height:100%;
+    background:#2563eb;
+    border-radius:20px;
+}
+
+/* =========================
+   GRAPH
+========================= */
+
+.graph-image{
+    width:100%;
+    border-radius:10px;
+}
+
+/* =========================
+   CANVAS
+========================= */
+
+canvas{
+    display:block;
+    margin:auto;
+    cursor:crosshair;
+}
+
+.canvas-controls{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.predict-btn{
+    background:#16a34a;
+}
+
+.predict-btn:hover{
+    background:#15803d;
+}
+
+.clear-btn{
+    background:#dc2626;
+}
+
+.clear-btn:hover{
+    background:#b91c1c;
+}
+
+/* =========================
+   CNN ARCHITECTURE
+========================= */
+
+.architecture-container{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    align-items:center;
+    gap:15px;
+    margin-top:15px;
+}
+
+.layer-card{
+    background:#2563eb;
+    color:white;
+    padding:18px;
+    border-radius:12px;
+    min-width:120px;
+    text-align:center;
+    font-weight:600;
+}
+
+.arrow{
+    font-size:28px;
+    font-weight:bold;
+    color:#2563eb;
+}
+
+/* =========================
+   PIPELINE
+========================= */
+
+.pipeline{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    justify-content:center;
+    align-items:center;
+}
+
+.step{
+    text-align:center;
+}
+
+.step h3{
+    margin-bottom:10px;
+}
+
+.step img{
+    width:140px;
+    height:140px;
+    object-fit:contain;
+    border:2px solid #e2e8f0;
+    border-radius:12px;
+    padding:5px;
+}
+
+.prediction-box{
+    width:140px;
+    height:140px;
+    background:#2563eb;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:60px;
+    font-weight:700;
+    border-radius:12px;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:900px){
+
+    .dashboard-grid{
+        grid-template-columns:1fr;
+    }
+
+    header{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .prediction-number{
+        font-size:70px;
+    }
+
+    .pipeline{
+        flex-direction:column;
+    }
+
+    .architecture-container{
+        flex-direction:column;
+    }
+
+    .arrow{
+        transform:rotate(90deg);
+    }
+}
